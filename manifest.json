@@ -1,0 +1,49 @@
+{
+  "name": "Life Drop Bangladesh - Donate Blood, Save Lives",
+  "short_name": "Life Drop",
+  "description": "Find verified blood donors and submit emergency blood requests across all 64 districts of Bangladesh.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#dc2626",
+  "lang": "en",
+  "categories": ["health", "medical", "social"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Find Blood Donors",
+      "short_name": "Find Donors",
+      "description": "Search blood donors by district and upazila",
+      "url": "./index.html#find-donors",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Urgent Blood Request",
+      "short_name": "Request Blood",
+      "description": "Submit an urgent blood request",
+      "url": "./index.html#blood-requests",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

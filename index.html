@@ -1,0 +1,2794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Life Drop Bangladesh - Connect with verified blood donors across all 64 districts of Bangladesh. Donate blood, save lives." />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Life Drop" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="shortcut icon" type="image/png" href="./icon-192.png" />
+
+  <title>Life Drop | Donate Blood, Save Lives in Bangladesh</title>
+  <meta name="description" content="Life Drop is Bangladesh's trusted voluntary blood donation network. Find verified blood donors across all 64 districts & upazilas or submit urgent blood requests 24/7." />
+  <meta name="keywords" content="Life Drop, blood donation Bangladesh, find blood donors Bangladesh, রক্তদাতা বাংলাদেশ, রক্তদান, urgent blood request Dhaka, A+ B+ O+ AB+ blood donor" />
+  <meta name="author" content="Life Drop Bangladesh" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yourdomain.com/" />
+
+  <!-- Facebook, Messenger & WhatsApp Link Preview (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Life Drop" />
+  <meta property="og:title" content="Life Drop — Donate Blood, Save Lives (Bangladesh)" />
+  <meta property="og:description" content="Find verified blood donors across all 64 districts of Bangladesh or register as a donor in 1 minute. 100% free & community-driven." />
+  <meta property="og:url" content="https://yourdomain.com/" />
+  <meta property="og:image" content="https://yourdomain.com/icon-512.png" />
+
+  <!-- Twitter / X Preview -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Life Drop — Bangladesh Blood Donor Network" />
+  <meta name="twitter:description" content="Find blood donors by blood group, division, district & upazila anywhere in Bangladesh." />
+  <meta name="twitter:image" content="https://yourdomain.com/icon-512.png" />
+
+
+
+
+
+  <title>Life Drop Bangladesh | Donate Blood, Save Lives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --primary-soft: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0f172a;
+      --text: #334155;
+      --text-muted: #64748b;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --shadow-red: 0 10px 25px -8px rgba(220, 38, 38, 0.35);
+      --transition: all 0.22s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    img, svg { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 24px; }
+    }
+
+    /* Announcement Banner */
+    .announcement-bar {
+      background: var(--secondary);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      text-align: center;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .announcement-bar.active { display: flex; }
+    .announcement-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-red);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--secondary);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .mobile-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hamburger {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links, .nav-actions { display: flex; }
+      .mobile-controls { display: none; }
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 68px 0 0 0;
+      background: #fff;
+      z-index: 899;
+      padding: 20px 16px 32px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--bg-soft);
+    }
+    .mobile-menu a:hover { background: var(--primary-soft); color: var(--primary); }
+    .mobile-menu-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-red);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-outline:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--secondary);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--secondary); }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+
+    .btn-block { width: 100%; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 48px 0 56px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(254, 226, 226, 0.72), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(254, 242, 242, 0.9), transparent 45%),
+        linear-gradient(180deg, #fff8f8 0%, #ffffff 100%);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 72px 0 80px; }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-content { text-align: left; }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 6vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--secondary);
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--primary);
+      display: inline-block;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 2.2vw, 1.14rem);
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    @media (min-width: 960px) {
+      .hero-desc { margin: 0 0 28px; }
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 480px) {
+      .hero-cta {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero-cta { justify-content: flex-start; }
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .trust-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 100%;
+      }
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    @media (min-width: 960px) {
+      .trust-item { justify-content: flex-start; }
+    }
+
+    .hero-visual {
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .blood-grid-preview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .blood-chip {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .blood-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-visual-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-soft);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    /* Statistics */
+    .stats-section {
+      padding: 24px 0 48px;
+      margin-top: -12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-value {
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .section { padding: 76px 0; }
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 34px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 4vw, 2.25rem);
+      font-weight: 800;
+      color: var(--secondary);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .card { padding: 28px; }
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .filter-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-full { grid-column: 1 / -1; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .req { color: var(--primary); }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--secondary);
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      transition: var(--transition);
+    }
+
+    @media (min-width: 768px) {
+      .field input,
+      .field select,
+      .field textarea {
+        font-size: 0.94rem;
+      }
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .checkbox-wrap input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Donor & Request Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .donor-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: var(--transition);
+      min-width: 0;
+    }
+
+    .donor-card:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .donor-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .donor-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--secondary);
+      word-break: break-word;
+    }
+
+    .blood-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      min-width: 48px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-red);
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .meta-item span {
+      overflow-wrap: anywhere;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-muted { background: #f1f5f9; color: var(--text-muted); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary-dark); }
+
+    .donor-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Two-column split sections */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .split-grid { grid-template-columns: 1.05fr 0.95fr; gap: 32px; }
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    /* Contact info boxes */
+    .contact-info-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    /* Empty & Loading States */
+    .state-box {
+      text-align: center;
+      padding: 36px 18px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--primary-border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Footer */
+    .footer {
+      background: var(--secondary);
+      color: #cbd5e1;
+      padding: 48px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 960px) {
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+    }
+
+    .footer h4 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+    }
+
+    .footer a:hover { color: #fff; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: 11px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      left: 16px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 540px) {
+      .toast-container {
+        left: auto;
+        width: 360px;
+      }
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--secondary);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-left: 4px solid var(--primary);
+      animation: slideIn 0.2s ease;
+    }
+
+    .toast.success { border-left-color: var(--success); }
+    .toast.error { border-left-color: var(--primary); }
+
+    @keyframes slideIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Banner -->
+  <div id="announcementBar" class="announcement-bar" role="region" aria-label="Announcement">
+    <span class="announcement-badge" data-i18n="notice">Notice</span>
+    <span id="announcementText"></span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-icon" aria-hidden="true" style="background:linear-gradient(135deg,#ef4444,#b91c1c);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 5.5 9.8 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 9.8 12 2.5 12 2.5z" fill="#ffffff"/>
+            <path d="M7.5 15h2.1l1.3-2.8 2.1 5.2 1.4-2.4h2.1" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span id="navSiteName" class="brand-name">Life Drop</span>
+          <span class="brand-sub" data-i18n="brandSub">Bangladesh Blood Network</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" data-i18n="navHome">Home</a></li>
+        <li><a href="#find-donors" data-i18n="navFind">Find Donors</a></li>
+        <li><a href="#blood-requests" data-i18n="navRequests">Blood Requests</a></li>
+        <li><a href="#about" data-i18n="navAbout">About Us</a></li>
+        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-btn" id="langToggleDesktop" aria-label="Switch language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span class="lang-label">বাংলা</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="authBtnDesktop" data-i18n="navLogin">Login / Register</button>
+        <div id="userChipDesktop" class="user-pill hidden">
+          <span id="userNameDesktop">Account</span>
+          <button type="button" class="btn btn-sm btn-ghost" id="logoutBtnDesktop" style="min-height:28px;padding:2px 8px;" data-i18n="logout">Logout</button>
+        </div>
+        <a href="#become-donor" class="btn btn-primary btn-sm" data-i18n="navBecomeDonor">Become a Donor</a>
+      </div>
+
+      <div class="mobile-controls">
+        <button type="button" class="lang-btn" id="langToggleMobile" aria-label="Switch language">
+          <span class="lang-label">বাংলা</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+    <a href="#home" class="mobile-link" data-i18n="navHome">Home</a>
+    <a href="#find-donors" class="mobile-link" data-i18n="navFind">Find Donors</a>
+    <a href="#blood-requests" class="mobile-link" data-i18n="navRequests">Blood Requests</a>
+    <a href="#about" class="mobile-link" data-i18n="navAbout">About Us</a>
+    <a href="#contact" class="mobile-link" data-i18n="navContact">Contact</a>
+    <div class="mobile-menu-actions">
+      <button type="button" class="btn btn-ghost btn-block" id="authBtnMobile" data-i18n="navLogin">Login / Register</button>
+      <div id="userChipMobile" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:var(--primary-soft);border-radius:10px;">
+        <span id="userNameMobile" style="font-weight:700;color:var(--primary-dark);">Account</span>
+        <button type="button" class="btn btn-sm btn-outline" id="logoutBtnMobile" data-i18n="logout">Logout</button>
+      </div>
+      <a href="#become-donor" class="btn btn-primary btn-block mobile-link" data-i18n="navBecomeDonor">Become a Donor</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="live-dot"></span>
+          <span data-i18n="heroBadge">Live Bangladesh Donor Network</span>
+        </div>
+        <h1>
+          <span data-i18n="heroTitle1">Donate Blood,</span>
+          <span class="highlight" data-i18n="heroTitle2">Save Lives</span>
+        </h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Your one donation can give someone another chance at life. Join our community of blood donors.
+        </p>
+        <div class="hero-cta">
+          <a href="#find-donors" class="btn btn-primary" data-i18n="btnFindDonors">Find Blood Donors →</a>
+          <a href="#become-donor" class="btn btn-outline" data-i18n="btnBecomeDonor">Become a Donor →</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> <span data-i18n="trust1">100% Secure</span></div>
+          <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span data-i18n="trust2">24/7 Available</span></div>
+          <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="trust3">64 Districts</span></div>
+          <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> <span data-i18n="trust4">Verified Network</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-header">
+          <div>
+            <strong style="color:var(--secondary);font-size:1.02rem;" data-i18n="quickSearchTitle">Quick Blood Group Search</strong>
+            <p style="font-size:0.8rem;color:var(--text-muted);" data-i18n="quickSearchSub">Tap a blood group to filter donors instantly</p>
+          </div>
+          <span class="badge badge-primary" data-i18n="freeService">100% Free</span>
+        </div>
+        <div class="blood-grid-preview" id="quickBloodChips">
+          <button type="button" class="blood-chip" data-group="A+">A+</button>
+          <button type="button" class="blood-chip" data-group="A-">A-</button>
+          <button type="button" class="blood-chip" data-group="B+">B+</button>
+          <button type="button" class="blood-chip" data-group="B-">B-</button>
+          <button type="button" class="blood-chip" data-group="AB+">AB+</button>
+          <button type="button" class="blood-chip" data-group="AB-">AB-</button>
+          <button type="button" class="blood-chip" data-group="O+">O+</button>
+          <button type="button" class="blood-chip" data-group="O-">O-</button>
+        </div>
+        <div class="hero-visual-note">
+          <span style="width:34px;height:34px;border-radius:9px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+          <span data-i18n="heroNote">Every single blood donation can help save up to <strong>3 lives</strong> across hospitals in Bangladesh.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="stats-section" aria-label="Platform Statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalDonors">0</div>
+          <div class="stat-label" data-i18n="statDonors">Total Registered Donors</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalRequests">0</div>
+          <div class="stat-label" data-i18n="statRequests">Total Blood Requests</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statCompleted">0</div>
+          <div class="stat-label" data-i18n="statCompleted">Successful Donations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statAvailable">0</div>
+          <div class="stat-label" data-i18n="statAvailable">Available Donors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Find Blood Donors Section -->
+  <section id="find-donors" class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="findTag">Donor Directory</span>
+        <h2 class="section-title" data-i18n="findTitle">Find Blood Donors Near You</h2>
+        <p class="section-subtitle" data-i18n="findSub">Search by blood group, division, district, and upazila anywhere in Bangladesh.</p>
+      </div>
+
+      <div class="card">
+        <form id="donorSearchForm" class="filter-grid">
+          <div class="field">
+            <label for="searchBloodGroup" data-i18n="lblBloodGroup">Blood Group</label>
+            <select id="searchBloodGroup">
+              <option value="">All Blood Groups</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="searchDivision" data-i18n="lblDivision">Division</label>
+            <select id="searchDivision">
+              <option value="">All Divisions</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="searchDistrict" data-i18n="lblDistrict">District</label>
+            <select id="searchDistrict">
+              <option value="">All Districts</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="searchUpazila" data-i18n="lblUpazila">Upazila</label>
+            <select id="searchUpazila">
+              <option value="">All Upazilas</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSearch">Search</button>
+            <button type="button" id="resetSearchBtn" class="btn btn-ghost" title="Reset Filters">↺</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="donorsLoading" class="state-box">
+        <div class="spinner"></div>
+        <p data-i18n="loadingDonors">Loading blood donors...</p>
+      </div>
+
+      <div id="donorsGrid" class="cards-grid hidden"></div>
+
+      <div id="donorsEmpty" class="state-box hidden">
+        <p style="font-weight:600;color:var(--secondary);margin-bottom:6px;" data-i18n="noDonorsTitle">No matching donors found</p>
+        <p style="font-size:0.9rem;" data-i18n="noDonorsSub">Try clearing some location filters or submit an urgent Blood Request below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Become a Donor Section -->
+  <section id="become-donor" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="donorTag">Join As Hero</span>
+        <h2 class="section-title" data-i18n="donorTitle">Become a Blood Donor</h2>
+        <p class="section-subtitle" data-i18n="donorSub">Register once with your verified account. Duplicate mobile numbers or multiple accounts are automatically prevented.</p>
+      </div>
+
+      <div class="card" style="max-width:860px;margin:0 auto;">
+        <div id="donorAccountNotice" style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="font-size:0.9rem;color:var(--secondary);">
+            <strong data-i18n="accountVerifyTitle">Account Verification:</strong>
+            <span id="donorAuthStatusText" data-i18n="accountVerifySub">Please login or create an account to register/update your donor profile securely.</span>
+          </div>
+          <button type="button" id="openAuthFromDonorBtn" class="btn btn-outline btn-sm" data-i18n="navLogin">Login / Register</button>
+        </div>
+
+        <form id="donorRegisterForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="donorName"><span data-i18n="lblFullName">Full Name</span> <span class="req">*</span></label>
+            <input type="text" id="donorName" required minlength="2" maxlength="80" placeholder="e.g. Md. Rafiqul Islam" />
+          </div>
+
+          <div class="field">
+            <label for="donorMobile"><span data-i18n="lblMobile">Mobile Number (BD)</span> <span class="req">*</span></label>
+            <input type="tel" id="donorMobile" required placeholder="017XXXXXXXX" />
+          </div>
+
+          <div class="field">
+            <label for="donorEmail" data-i18n="lblEmailOpt">Email (Optional)</label>
+            <input type="email" id="donorEmail" maxlength="100" placeholder="name@example.com" />
+          </div>
+
+          <div class="field">
+            <label for="donorBloodGroup"><span data-i18n="lblBloodGroup">Blood Group</span> <span class="req">*</span></label>
+            <select id="donorBloodGroup" required>
+              <option value="">Select Blood Group</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="donorDivision"><span data-i18n="lblDivision">Division</span> <span class="req">*</span></label>
+            <select id="donorDivision" required><option value="">Select Division</option></select>
+          </div>
+
+          <div class="field">
+            <label for="donorDistrict"><span data-i18n="lblDistrict">District</span> <span class="req">*</span></label>
+            <select id="donorDistrict" required><option value="">Select District</option></select>
+          </div>
+
+          <div class="field">
+            <label for="donorUpazila"><span data-i18n="lblUpazila">Upazila</span> <span class="req">*</span></label>
+            <select id="donorUpazila" required><option value="">Select Upazila</option></select>
+          </div>
+
+          <div class="field">
+            <label for="donorLastDate" data-i18n="lblLastDonation">Last Blood Donation Date</label>
+            <input type="date" id="donorLastDate" />
+          </div>
+
+          <div class="field form-full">
+            <label for="donorAvailability"><span data-i18n="lblAvailability">Availability Status</span> <span class="req">*</span></label>
+            <select id="donorAvailability" required>
+              <option value="available">Available Now (Ready to Donate)</option>
+              <option value="unavailable">Currently Unavailable (Resting / Recently Donated)</option>
+            </select>
+          </div>
+
+          <div class="form-full">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="donorConsent" />
+              <span data-i18n="donorConsentText">I give consent to display my mobile number to patients/seekers in need. (If unchecked, your phone number remains strictly private and hidden from public view.)</span>
+            </label>
+          </div>
+
+          <div class="form-full" style="margin-top:6px;">
+            <button type="submit" id="donorSubmitBtn" class="btn btn-primary btn-block" data-i18n="btnSaveDonor">Register as Blood Donor</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blood Request Section -->
+  <section id="blood-requests" class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="reqTag">Emergency Help</span>
+        <h2 class="section-title" data-i18n="reqTitle">Blood Requests</h2>
+        <p class="section-subtitle" data-i18n="reqSub">Need blood urgently? Submit a request or respond to verified patient requests across Bangladesh.</p>
+      </div>
+
+      <div class="split-grid">
+        <!-- Submit Request Form -->
+        <div class="card">
+          <h3 style="font-size:1.2rem;color:var(--secondary);margin-bottom:16px;" data-i18n="reqFormHeading">Submit a Blood Request</h3>
+          <form id="bloodRequestForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="reqPatientName"><span data-i18n="lblPatient">Patient Name</span> <span class="req">*</span></label>
+              <input type="text" id="reqPatientName" required maxlength="80" placeholder="Patient name or initials" />
+            </div>
+
+            <div class="field">
+              <label for="reqPhone"><span data-i18n="lblContactNo">Contact Number (BD)</span> <span class="req">*</span></label>
+              <input type="tel" id="reqPhone" required placeholder="018XXXXXXXX" />
+            </div>
+
+            <div class="field">
+              <label for="reqBloodGroup"><span data-i18n="lblBloodGroup">Blood Group</span> <span class="req">*</span></label>
+              <select id="reqBloodGroup" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option><option value="A-">A-</option>
+                <option value="B+">B+</option><option value="B-">B-</option>
+                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                <option value="O+">O+</option><option value="O-">O-</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reqBags"><span data-i18n="lblBags">Required Bags</span> <span class="req">*</span></label>
+              <input type="number" id="reqBags" required min="1" max="10" value="1" />
+            </div>
+
+            <div class="field form-full">
+              <label for="reqHospital"><span data-i18n="lblHospital">Hospital Name</span> <span class="req">*</span></label>
+              <input type="text" id="reqHospital" required maxlength="120" placeholder="e.g. Dhaka Medical College Hospital" />
+            </div>
+
+            <div class="field">
+              <label for="reqDivision"><span data-i18n="lblDivision">Division</span> <span class="req">*</span></label>
+              <select id="reqDivision" required><option value="">Select Division</option></select>
+            </div>
+
+            <div class="field">
+              <label for="reqDistrict"><span data-i18n="lblDistrict">District</span> <span class="req">*</span></label>
+              <select id="reqDistrict" required><option value="">Select District</option></select>
+            </div>
+
+            <div class="field">
+              <label for="reqUpazila"><span data-i18n="lblUpazila">Upazila</span> <span class="req">*</span></label>
+              <select id="reqUpazila" required><option value="">Select Upazila</option></select>
+            </div>
+
+            <div class="field">
+              <label for="reqDate"><span data-i18n="lblReqDate">Required Date</span> <span class="req">*</span></label>
+              <input type="date" id="reqDate" required />
+            </div>
+
+            <div class="field form-full">
+              <label for="reqNotes" data-i18n="lblNotes">Additional Information</label>
+              <textarea id="reqNotes" rows="3" maxlength="300" placeholder="Patient condition, ward/bed info, or timing..."></textarea>
+            </div>
+
+            <div class="form-full">
+              <label class="checkbox-wrap">
+                <input type="checkbox" id="reqConsent" checked />
+                <span data-i18n="reqConsentText">Allow verified donors to see my contact number once this request is approved.</span>
+              </label>
+            </div>
+
+            <div class="form-full">
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSubmitReq">Submit Blood Request</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Recent Requests Feed -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;">
+            <h3 style="font-size:1.2rem;color:var(--secondary);" data-i18n="recentReqHeading">Recent Blood Requests</h3>
+            <span class="badge badge-primary" data-i18n="approvedBadge">Verified Feed</span>
+          </div>
+
+          <div id="requestsLoading" class="state-box">
+            <div class="spinner"></div>
+            <p data-i18n="loadingRequests">Loading recent blood requests...</p>
+          </div>
+
+          <div id="requestsList" style="display:grid;gap:14px;"></div>
+
+          <div id="requestsEmpty" class="state-box hidden">
+            <p data-i18n="noRequests">No active blood requests right now.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="aboutTag">Our Mission</span>
+        <h2 class="section-title" data-i18n="aboutTitle">Connecting Hearts Across Bangladesh</h2>
+        <p class="section-subtitle" data-i18n="aboutSub">We make finding emergency blood simple, fast, and dignified—without middlemen or fees.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <h3 style="color:var(--secondary);margin-bottom:8px;" data-i18n="feat1Title">District & Upazila Precision</h3>
+          <p style="font-size:0.92rem;color:var(--text-muted);" data-i18n="feat1Desc">Filter donors across all 8 divisions, 64 districts, and local upazilas in seconds to find help nearby.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 style="color:var(--secondary);margin-bottom:8px;" data-i18n="feat2Title">Privacy-First Consent</h3>
+          <p style="font-size:0.92rem;color:var(--text-muted);" data-i18n="feat2Desc">Donors stay in full control of their contact details, and exact home addresses are never collected or shared.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3 style="color:var(--secondary);margin-bottom:8px;" data-i18n="feat3Title">100% Voluntary & Free</h3>
+          <p style="font-size:0.92rem;color:var(--text-muted);" data-i18n="feat3Desc">Built purely for humanity. Blood donation is a voluntary gift of life—completely free for every citizen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="contactTag">Get In Touch</span>
+        <h2 class="section-title" data-i18n="contactTitle">Contact Us</h2>
+        <p class="section-subtitle" data-i18n="contactSub">Have a question, feedback, or urgent support inquiry? Send us a message anytime.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <form id="contactForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="contactName"><span data-i18n="lblYourName">Your Name</span> <span class="req">*</span></label>
+              <input type="text" id="contactName" required maxlength="80" placeholder="Your full name" />
+            </div>
+            <div class="field">
+              <label for="contactPhone"><span data-i18n="lblMobile">Mobile / Email</span> <span class="req">*</span></label>
+              <input type="text" id="contactPhone" required maxlength="100" placeholder="017XXXXXXXX or email" />
+            </div>
+            <div class="field form-full">
+              <label for="contactSubject"><span data-i18n="lblSubject">Subject</span> <span class="req">*</span></label>
+              <input type="text" id="contactSubject" required maxlength="120" placeholder="How can we help?" />
+            </div>
+            <div class="field form-full">
+              <label for="contactMessage"><span data-i18n="lblMessage">Message</span> <span class="req">*</span></label>
+              <textarea id="contactMessage" rows="4" required maxlength="600" placeholder="Write your message here..."></textarea>
+            </div>
+            <div class="form-full">
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSendMsg">Send Message</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="contact-info-list">
+          <div class="contact-box">
+            <div class="feature-icon" style="margin:0;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <h4 style="color:var(--secondary);margin-bottom:3px;" data-i18n="lblPhoneHeading">Helpline Phone</h4>
+              <p id="displayContactPhone" style="color:var(--text-muted);font-size:0.94rem;">+880 1700-000000</p>
+            </div>
+          </div>
+          <div class="contact-box">
+            <div class="feature-icon" style="margin:0;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <h4 style="color:var(--secondary);margin-bottom:3px;" data-i18n="lblEmailHeading">Email Support</h4>
+              <p id="displayContactEmail" style="color:var(--text-muted);font-size:0.94rem;">support@lifedrop.bd</p>
+            </div>
+          </div>
+          <div class="contact-box">
+            <div class="feature-icon" style="margin:0;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <h4 style="color:var(--secondary);margin-bottom:3px;" data-i18n="lblAddressHeading">Office Address</h4>
+              <p id="displayContactAddress" style="color:var(--text-muted);font-size:0.94rem;">Dhaka, Bangladesh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px;">
+            <div class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+            <div class="brand-text">
+              <span id="footerSiteName" class="brand-name" style="color:#fff;">BloodLink</span>
+              <span class="brand-sub" style="color:#94a3b8;">Bangladesh Blood Network</span>
+            </div>
+          </div>
+          <p style="font-size:0.88rem;color:#94a3b8;max-width:290px;" data-i18n="footerDesc">
+            A trusted community platform helping families across Bangladesh connect with voluntary blood donors quickly and safely.
+          </p>
+        </div>
+
+        <div>
+          <h4 data-i18n="quickLinks">Quick Links</h4>
+          <ul>
+            <li><a href="#home" data-i18n="navHome">Home</a></li>
+            <li><a href="#find-donors" data-i18n="navFind">Find Donors</a></li>
+            <li><a href="#become-donor" data-i18n="navBecomeDonor">Become a Donor</a></li>
+            <li><a href="#blood-requests" data-i18n="navRequests">Blood Requests</a></li>
+            <li><a href="index.html">User Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="contactHeading">Contact Info</h4>
+          <ul>
+            <li id="footerPhone">+880 1700-000000</li>
+            <li id="footerEmail">support@lifedrop.bd</li>
+            <li id="footerAddress">Dhaka, Bangladesh</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="socialHeading">Follow Us</h4>
+          <ul>
+            <li><a href="#contact">Facebook Community</a></li>
+            <li><a href="#contact">Instagram</a></li>
+            <li><a href="#contact">YouTube Awareness</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow"></span> <span id="footerCopyName">BloodLink</span>. All rights reserved.</span>
+        <span>Developed by: Admin</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="authModalTitle" style="color:var(--secondary);" data-i18n="authTitle">Account Verification</h3>
+        <button type="button" class="modal-close" id="closeAuthModal" aria-label="Close">×</button>
+      </div>
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" id="tabLogin" data-i18n="tabLogin">Login</button>
+        <button type="button" class="tab-btn" id="tabRegister" data-i18n="tabRegister">Register</button>
+      </div>
+
+      <form id="authForm" class="form-grid" novalidate>
+        <div class="field form-full hidden" id="authNameWrap">
+          <label for="authName"><span data-i18n="lblFullName">Full Name</span> <span class="req">*</span></label>
+          <input type="text" id="authName" maxlength="80" placeholder="Your full name" />
+        </div>
+        <div class="field form-full">
+          <label for="authEmail"><span data-i18n="lblEmail">Email Address</span> <span class="req">*</span></label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field form-full">
+          <label for="authPassword"><span data-i18n="lblPassword">Password</span> <span class="req">*</span></label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="Minimum 6 characters" />
+        </div>
+        <div class="form-full">
+          <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-block" data-i18n="tabLogin">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact / Respond Modal -->
+  <div id="contactDonorModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="contactModalTitle" style="color:var(--secondary);">Donor Contact</h3>
+        <button type="button" class="modal-close" id="closeContactModal" aria-label="Close">×</button>
+      </div>
+      <div id="contactModalBody" style="display:grid;gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Application Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      push,
+      get,
+      onValue,
+      query,
+      orderByChild,
+      equalTo,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    /* =========================================================================
+       FIREBASE CONFIGURATION — REPLACE WITH YOUR OWN FIREBASE PROJECT CONFIG
+       ========================================================================= */
+    const firebaseConfig = {
+  apiKey: "AIzaSyBFhLA6JFXRFX2FA4t3fMfU2FSrH7Ln0k4",
+  authDomain: "smart-seller-pro.firebaseapp.com",
+  databaseURL: "https://smart-seller-pro-default-rtdb.firebaseio.com",
+  projectId: "smart-seller-pro",
+  storageBucket: "smart-seller-pro.firebasestorage.app",
+  messagingSenderId: "285257276160",
+  appId: "1:285257276160:web:20d42a7ebd20b44108b1e5",
+  measurementId: "G-MMNZXS4MWW"
+};
+
+    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_");
+    let app, auth, db;
+    if (isFirebaseConfigured) {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getDatabase(app);
+    }
+
+    /* =========================================================================
+       BANGLADESH 8 DIVISIONS, 64 DISTRICTS & UPAZILAS DATASET
+       ========================================================================= */
+    const BD_LOCATIONS = {
+      "Dhaka": {
+        "Dhaka": ["Dhanmondi", "Gulshan", "Mirpur", "Mohammadpur", "Uttara", "Motijheel", "Badda", "Tejgaon", "Savar", "Dhamrai", "Keraniganj", "Nawabganj", "Dohar"],
+        "Faridpur": ["Faridpur Sadar", "Alfadanga", "Bhanga", "Boalmari", "Charbhadrasan", "Madhukhali", "Nagarkanda", "Sadarpur", "Saltha"],
+        "Gazipur": ["Gazipur Sadar", "Kaliakair", "Kaliganj", "Kapasia", "Sreepur", "Tongi"],
+        "Gopalganj": ["Gopalganj Sadar", "Kashiani", "Kotalipara", "Muksudpur", "Tungipara"],
+        "Kishoreganj": ["Kishoreganj Sadar", "Austagram", "Bajitpur", "Bhairab", "Hossainpur", "Itna", "Karimganj", "Katiadi", "Kuliarchar", "Mithamain", "Nikli", "Pakundia", "Tarail"],
+        "Madaripur": ["Madaripur Sadar", "Kalkini", "Rajoir", "Shibchar", "Dasar"],
+        "Manikganj": ["Manikganj Sadar", "Daulatpur", "Ghior", "Harirampur", "Saturia", "Shivalaya", "Singair"],
+        "Munshiganj": ["Munshiganj Sadar", "Gazaria", "Lohajang", "Sirajdikhan", "Sreenagar", "Tongibari"],
+        "Narayanganj": ["Narayanganj Sadar", "Araihazar", "Bandar", "Rupganj", "Sonargaon"],
+        "Narsingdi": ["Narsingdi Sadar", "Belabo", "Monohardi", "Palash", "Raipura", "Shibpur"],
+        "Rajbari": ["Rajbari Sadar", "Baliakandi", "Goalandaghat", "Kalukhali", "Pangsha"],
+        "Shariatpur": ["Shariatpur Sadar", "Bhedarganj", "Damudya", "Gosairhat", "Naria", "Zajira"],
+        "Tangail": ["Tangail Sadar", "Basail", "Bhuapur", "Delduar", "Dhanbari", "Ghatail", "Gopalpur", "Kalihati", "Madhupur", "Mirzapur", "Nagarpur", "Sakhipur"]
+      },
+      "Chattogram": {
+        "Chattogram": ["Kotwali", "Panchlaish", "Halishahar", "Pahartali", "Anwara", "Banshkhali", "Boalkhali", "Chandanaish", "Fatikchhari", "Hathazari", "Lohagara", "Mirsharai", "Patiya", "Rangunia", "Raozan", "Sandwip", "Satkania", "Sitakunda"],
+        "Bandarban": ["Bandarban Sadar", "Alikadam", "Lama", "Naikhongchhari", "Rowangchhari", "Ruma", "Thanchi"],
+        "Brahmanbaria": ["Brahmanbaria Sadar", "Akhaura", "Ashuganj", "Bancharampur", "Bijoynagar", "Kasba", "Nabinagar", "Nasirnagar", "Sarail"],
+        "Chandpur": ["Chandpur Sadar", "Faridganj", "Haimchar", "Haziganj", "Kachua", "Matlab Dakshin", "Matlab Uttar", "Shahrasti"],
+        "Cox's Bazar": ["Cox's Bazar Sadar", "Chakaria", "Eidgaon", "Kutubdia", "Maheshkhali", "Pekua", "Ramu", "Teknaf", "Ukhiya"],
+        "Cumilla": ["Cumilla Adarsha Sadar", "Barura", "Brahmanpara", "Burichang", "Chandina", "Chauddagram", "Daudkandi", "Debidwar", "Homna", "Laksam", "Lalmai", "Meghna", "Monohorganj", "Muradnagar", "Nangalkot", "Titas"],
+        "Feni": ["Feni Sadar", "Chhagalnaiya", "Daganbhuiyan", "Fulgazi", "Parshuram", "Sonagazi"],
+        "Khagrachhari": ["Khagrachhari Sadar", "Dighinala", "Guimara", "Lakshmichhari", "Mahalchhari", "Manikchhari", "Matiranga", "Panchhari", "Ramgarh"],
+        "Lakshmipur": ["Lakshmipur Sadar", "Kamalnagar", "Raipur", "Ramganj", "Ramgati"],
+        "Noakhali": ["Noakhali Sadar", "Begumganj", "Chatkhil", "Companiganj", "Hatiya", "Kabirhat", "Senbagh", "Sonaimuri", "Subarnachar"],
+        "Rangamati": ["Rangamati Sadar", "Bagaichhari", "Barkal", "Belaichhari", "Juraichhari", "Kaptai", "Kawkhali", "Langadu", "Naniarchar", "Rajasthali"]
+      },
+      "Rajshahi": {
+        "Rajshahi": ["Boalia", "Motihar", "Rajpara", "Shah Makhdum", "Bagha", "Bagmara", "Charghat", "Durgapur", "Godagari", "Mohanpur", "Paba", "Puthia", "Tanore"],
+        "Bogura": ["Bogura Sadar", "Adamdighi", "Dhunat", "Dhupchanchia", "Gabtali", "Kahaloo", "Nandigram", "Sariakandi", "Shajahanpur", "Sherpur", "Shibganj", "Sonatola"],
+        "Chapainawabganj": ["Chapainawabganj Sadar", "Bholahat", "Gomastapur", "Nachole", "Shibganj"],
+        "Joypurhat": ["Joypurhat Sadar", "Akkelpur", "Kalai", "Khetlal", "Panchbibi"],
+        "Naogaon": ["Naogaon Sadar", "Atrai", "Badalgachhi", "Dhamoirhat", "Manda", "Mahadevpur", "Niamatpur", "Patnitala", "Porsha", "Raninagar", "Sapahar"],
+        "Natore": ["Natore Sadar", "Bagatipara", "Baraigram", "Gurudaspur", "Lalpur", "Naldanga", "Singra"],
+        "Pabna": ["Pabna Sadar", "Atgharia", "Bera", "Bhangura", "Chatmohar", "Faridpur", "Ishwardi", "Santhia", "Sujanagar"],
+        "Sirajganj": ["Sirajganj Sadar", "Belkuchi", "Chauhali", "Kamarkhanda", "Kazipur", "Raiganj", "Shahjadpur", "Tarash", "Ullahpara"]
+      },
+      "Khulna": {
+        "Khulna": ["Khulna Sadar", "Sonadanga", "Khalishpur", "Batiaghata", "Dacope", "Dighalia", "Dumuria", "Koyra", "Paikgachha", "Phultala", "Rupsha", "Terokhada"],
+        "Bagerhat": ["Bagerhat Sadar", "Chitalmari", "Fakirhat", "Kachua", "Mollahat", "Mongla", "Morrelganj", "Rampal", "Sarankhola"],
+        "Chuadanga": ["Chuadanga Sadar", "Alamdanga", "Damurhuda", "Jibannagar"],
+        "Jashore": ["Jashore Sadar", "Abhaynagar", "Bagherpara", "Chaugachha", "Jhikargachha", "Keshabpur", "Manirampur", "Sharsha"],
+        "Jhenaidah": ["Jhenaidah Sadar", "Harinakunda", "Kaliganj", "Kotchandpur", "Maheshpur", "Shailkupa"],
+        "Kushtia": ["Kushtia Sadar", "Bheramara", "Daulatpur", "Khoksa", "Kumarkhali", "Mirpur"],
+        "Magura": ["Magura Sadar", "Mohammadpur", "Shalikha", "Sreepur"],
+        "Meherpur": ["Meherpur Sadar", "Gangni", "Mujibnagar"],
+        "Narail": ["Narail Sadar", "Kalia", "Lohagara"],
+        "Satkhira": ["Satkhira Sadar", "Assasuni", "Debhata", "Kalaroa", "Kaliganj", "Shyamnagar", "Tala"]
+      },
+      "Barishal": {
+        "Barishal": ["Barishal Sadar", "Agailjhara", "Babuganj", "Bakerganj", "Banaripara", "Gaurnadi", "Hizla", "Mehendiganj", "Muladi", "Wazirpur"],
+        "Barguna": ["Barguna Sadar", "Amtali", "Bamna", "Betagi", "Patharghata", "Taltali"],
+        "Bhola": ["Bhola Sadar", "Borhanuddin", "Char Fasson", "Daulatkhan", "Lalmohan", "Manpura", "Tazumuddin"],
+        "Jhalokati": ["Jhalokati Sadar", "Kathalia", "Nalchity", "Rajapur"],
+        "Patuakhali": ["Patuakhali Sadar", "Bauphal", "Dashmina", "Dumki", "Galachipa", "Kalapara", "Mirzaganj", "Rangabali"],
+        "Pirojpur": ["Pirojpur Sadar", "Bhandaria", "Kawkhali", "Mathbaria", "Nazirpur", "Nesarabad", "Indurkani"]
+      },
+      "Sylhet": {
+        "Sylhet": ["Sylhet Sadar", "Balaganj", "Beanibazar", "Bishwanath", "Companiganj", "Dakshin Surma", "Fenchuganj", "Golapganj", "Gowainghat", "Jaintiapur", "Kanaighat", "Osmani Nagar", "Zakiganj"],
+        "Habiganj": ["Habiganj Sadar", "Ajmiriganj", "Bahubal", "Baniyachong", "Chunarughat", "Lakhai", "Madhabpur", "Nabiganj", "Shayestaganj"],
+        "Moulvibazar": ["Moulvibazar Sadar", "Barlekha", "Juri", "Kamalganj", "Kulaura", "Rajnagar", "Sreemangal"],
+        "Sunamganj": ["Sunamganj Sadar", "Bishwamvarpur", "Chhatak", "Dakshin Sunamganj", "Derai", "Dharamapasha", "Dowarabazar", "Jagannathpur", "Jamalganj", "Sullah", "Tahirpur"]
+      },
+      "Rangpur": {
+        "Rangpur": ["Rangpur Sadar", "Badarganj", "Gangachhara", "Kaunia", "Mithapukur", "Pirgachha", "Pirganj", "Taraganj"],
+        "Dinajpur": ["Dinajpur Sadar", "Birampur", "Birganj", "Biral", "Bochaganj", "Chirirbandar", "Fulbari", "Ghoraghat", "Hakimpur", "Kaharole", "Khansama", "Nawabganj", "Parbatipur"],
+        "Gaibandha": ["Gaibandha Sadar", "Fulchhari", "Gobindaganj", "Palashbari", "Sadullapur", "Saghata", "Sundarganj"],
+        "Kurigram": ["Kurigram Sadar", "Bhurungamari", "Char Rajibpur", "Chilmari", "Nageshwari", "Phulbari", "Rajarhat", "Raomari", "Ulipur"],
+        "Lalmonirhat": ["Lalmonirhat Sadar", "Aditmari", "Hatibandha", "Kaliganj", "Patgram"],
+        "Nilphamari": ["Nilphamari Sadar", "Dimla", "Domar", "Jaldhaka", "Kishoreganj", "Saidpur"],
+        "Panchagarh": ["Panchagarh Sadar", "Atwari", "Boda", "Debiganj", "Tetulia"],
+        "Thakurgaon": ["Thakurgaon Sadar", "Baliadangi", "Haripur", "Pirganj", "Ranisankail"]
+      },
+      "Mymensingh": {
+        "Mymensingh": ["Mymensingh Sadar", "Bhaluka", "Dhobaura", "Fulbaria", "Gaffargaon", "Gauripur", "Haluaghat", "Ishwarganj", "Muktagachha", "Nandail", "Phulpur", "Tara Khanda", "Trishal"],
+        "Jamalpur": ["Jamalpur Sadar", "Bakshiganj", "Dewanganj", "Islampur", "Madarganj", "Melandaha", "Sarishabari"],
+        "Netrokona": ["Netrokona Sadar", "Atpara", "Barhatta", "Durgapur", "Kalmakanda", "Kendua", "Khaliajuri", "Madan", "Mohanganj", "Purbadhala"],
+        "Sherpur": ["Sherpur Sadar", "Jhenaigati", "Nakla", "Nalitabari", "Sreebardi"]
+      }
+    };
+
+    /* =========================================================================
+       BILINGUAL SUPPORT (EN / BN)
+       ========================================================================= */
+    const I18N = {
+      en: {
+        notice: "Notice",
+        brandSub: "Bangladesh Blood Network",
+        navHome: "Home",
+        navFind: "Find Donors",
+        navRequests: "Blood Requests",
+        navAbout: "About Us",
+        navContact: "Contact",
+        navLogin: "Login / Register",
+        logout: "Logout",
+        navBecomeDonor: "Become a Donor",
+        heroBadge: "Live Bangladesh Donor Network",
+        heroTitle1: "Donate Blood,",
+        heroTitle2: "Save Lives",
+        heroDesc: "Your one donation can give someone another chance at life. Join our community of blood donors.",
+        btnFindDonors: "Find Blood Donors →",
+        btnBecomeDonor: "Become a Donor →",
+        trust1: "100% Secure",
+        trust2: "24/7 Available",
+        trust3: "64 Districts",
+        trust4: "Verified Network",
+        quickSearchTitle: "Quick Blood Group Search",
+        quickSearchSub: "Tap a blood group to filter donors instantly",
+        freeService: "100% Free",
+        heroNote: "Every single blood donation can help save up to 3 lives across hospitals in Bangladesh.",
+        statDonors: "Total Registered Donors",
+        statRequests: "Total Blood Requests",
+        statCompleted: "Successful Donations",
+        statAvailable: "Available Donors",
+        findTag: "Donor Directory",
+        findTitle: "Find Blood Donors Near You",
+        findSub: "Search by blood group, division, district, and upazila anywhere in Bangladesh.",
+        lblBloodGroup: "Blood Group",
+        lblDivision: "Division",
+        lblDistrict: "District",
+        lblUpazila: "Upazila",
+        btnSearch: "Search",
+        loadingDonors: "Loading blood donors...",
+        noDonorsTitle: "No matching donors found",
+        noDonorsSub: "Try clearing some location filters or submit an urgent Blood Request below.",
+        donorTag: "Join As Hero",
+        donorTitle: "Become a Blood Donor",
+        donorSub: "Register once with your verified account. Duplicate mobile numbers or multiple accounts are automatically prevented.",
+        accountVerifyTitle: "Account Verification:",
+        accountVerifySub: "Please login or create an account to register/update your donor profile securely.",
+        lblFullName: "Full Name",
+        lblMobile: "Mobile Number (BD)",
+        lblEmailOpt: "Email (Optional)",
+        lblLastDonation: "Last Blood Donation Date",
+        lblAvailability: "Availability Status",
+        donorConsentText: "I give consent to display my mobile number to patients/seekers in need. (If unchecked, your phone number remains strictly private and hidden from public view.)",
+        btnSaveDonor: "Register as Blood Donor",
+        reqTag: "Emergency Help",
+        reqTitle: "Blood Requests",
+        reqSub: "Need blood urgently? Submit a request or respond to verified patient requests across Bangladesh.",
+        reqFormHeading: "Submit a Blood Request",
+        lblPatient: "Patient Name",
+        lblContactNo: "Contact Number (BD)",
+        lblBags: "Required Bags",
+        lblHospital: "Hospital Name",
+        lblReqDate: "Required Date",
+        lblNotes: "Additional Information",
+        reqConsentText: "Allow verified donors to see my contact number once this request is approved.",
+        btnSubmitReq: "Submit Blood Request",
+        recentReqHeading: "Recent Blood Requests",
+        approvedBadge: "Verified Feed",
+        loadingRequests: "Loading recent blood requests...",
+        noRequests: "No active blood requests right now.",
+        aboutTag: "Our Mission",
+        aboutTitle: "Connecting Hearts Across Bangladesh",
+        aboutSub: "We make finding emergency blood simple, fast, and dignified—without middlemen or fees.",
+        feat1Title: "District & Upazila Precision",
+        feat1Desc: "Filter donors across all 8 divisions, 64 districts, and local upazilas in seconds to find help nearby.",
+        feat2Title: "Privacy-First Consent",
+        feat2Desc: "Donors stay in full control of their contact details, and exact home addresses are never collected or shared.",
+        feat3Title: "100% Voluntary & Free",
+        feat3Desc: "Built purely for humanity. Blood donation is a voluntary gift of life—completely free for every citizen.",
+        contactTag: "Get In Touch",
+        contactTitle: "Contact Us",
+        contactSub: "Have a question, feedback, or urgent support inquiry? Send us a message anytime.",
+        lblYourName: "Your Name",
+        lblSubject: "Subject",
+        lblMessage: "Message",
+        btnSendMsg: "Send Message",
+        lblPhoneHeading: "Helpline Phone",
+        lblEmailHeading: "Email Support",
+        lblAddressHeading: "Office Address",
+        footerDesc: "A trusted community platform helping families across Bangladesh connect with voluntary blood donors quickly and safely.",
+        quickLinks: "Quick Links",
+        contactHeading: "Contact Info",
+        socialHeading: "Follow Us",
+        authTitle: "Account Verification",
+        tabLogin: "Login",
+        tabRegister: "Register",
+        lblEmail: "Email Address",
+        lblPassword: "Password"
+      },
+      bn: {
+        notice: "নোটিশ",
+        brandSub: "বাংলাদেশ ব্লাড নেটওয়ার্ক",
+        navHome: "হোম",
+        navFind: "রক্তদাতা খুঁজুন",
+        navRequests: "রক্তের অনুরোধ",
+        navAbout: "আমাদের সম্পর্কে",
+        navContact: "যোগাযোগ",
+        navLogin: "লগইন / নিবন্ধন",
+        logout: "লগআউট",
+        navBecomeDonor: "রক্তদাতা হোন",
+        heroBadge: "লাইভ বাংলাদেশ ডোনার নেটওয়ার্ক",
+        heroTitle1: "রক্ত দিন,",
+        heroTitle2: "জীবন বাঁচান",
+        heroDesc: "আপনার এক ব্যাগ রক্ত অন্য কাউকে নতুন জীবন দিতে পারে। আমাদের রক্তদাতা কমিউনিটিতে যোগ দিন।",
+        btnFindDonors: "রক্তদাতা খুঁজুন →",
+        btnBecomeDonor: "রক্তদাতা হোন →",
+        trust1: "১০০% নিরাপদ",
+        trust2: "২৪/৭ সেবামুখী",
+        trust3: "৬৪ জেলা",
+        trust4: "যাচাইকৃত নেটওয়ার্ক",
+        quickSearchTitle: "দ্রুত রক্তের গ্রুপ খুঁজুন",
+        quickSearchSub: "রক্তের গ্রুপে ট্যাপ করে তাৎক্ষণিক ডোনার দেখুন",
+        freeService: "সম্পূর্ণ ফ্রি",
+        heroNote: "প্রতিটি রক্তদান বাংলাদেশের হাসপাতালে সর্বোচ্চ ৩টি জীবন বাঁচাতে সাহায্য করতে পারে।",
+        statDonors: "মোট নিবন্ধিত রক্তদাতা",
+        statRequests: "মোট রক্তের অনুরোধ",
+        statCompleted: "সফল রক্তদান",
+        statAvailable: "প্রস্তুত রক্তদাতা",
+        findTag: "ডোনার তালিকা",
+        findTitle: "আপনার এলাকায় রক্তদাতা খুঁজুন",
+        findSub: "বাংলাদেশের যেকোনো বিভাগ, জেলা ও উপজেলা অনুযায়ী রক্তদাতা অনুসন্ধান করুন।",
+        lblBloodGroup: "রক্তের গ্রুপ",
+        lblDivision: "বিভাগ",
+        lblDistrict: "জেলা",
+        lblUpazila: "উপজেলা",
+        btnSearch: "খুঁজুন",
+        loadingDonors: "রক্তদাতার তথ্য লোড হচ্ছে...",
+        noDonorsTitle: "কোনো রক্তদাতা পাওয়া যায়নি",
+        noDonorsSub: "অন্য ফিল্টার চেষ্টা করুন অথবা নিচে জরুরি রক্তের অনুরোধ পাঠান।",
+        donorTag: "মানবতার সেবায়",
+        donorTitle: "রক্তদাতা হিসেবে নিবন্ধন করুন",
+        donorSub: "আপনার ভেরিফায়েড অ্যাকাউন্ট দিয়ে একবার নিবন্ধন করুন। একই মোবাইল নম্বর দিয়ে ডুপ্লিকেট নিবন্ধন স্বয়ংক্রিয়ভাবে বন্ধ থাকবে।",
+        accountVerifyTitle: "অ্যাকাউন্ট যাচাইকরণ:",
+        accountVerifySub: "নিরাপদে ডোনার প্রোফাইল তৈরি বা আপডেট করতে লগইন অথবা নিবন্ধন করুন।",
+        lblFullName: "পূর্ণ নাম",
+        lblMobile: "মোবাইল নম্বর (বাংলাদেশ)",
+        lblEmailOpt: "ইমেইল (ঐচ্ছিক)",
+        lblLastDonation: "সর্বশেষ রক্তদানের তারিখ",
+        lblAvailability: "বর্তমান অবস্থা",
+        donorConsentText: "প্রয়োজনে আমার মোবাইল নম্বর দেখানোর সম্মতি দিচ্ছি। (টিক না দিলে আপনার নম্বর সম্পূর্ণ গোপন থাকবে।)",
+        btnSaveDonor: "রক্তদাতা হিসেবে নিবন্ধন করুন",
+        reqTag: "জরুরি সহায়তা",
+        reqTitle: "রক্তের অনুরোধ",
+        reqSub: "জরুরি রক্ত প্রয়োজন? নিচের ফর্মে অনুরোধ জানান অথবা চলমান অনুরোধে সাড়া দিন।",
+        reqFormHeading: "রক্তের অনুরোধ পাঠান",
+        lblPatient: "রোগীর নাম",
+        lblContactNo: "যোগাযোগের নম্বর",
+        lblBags: "প্রয়োজনীয় ব্যাগ",
+        lblHospital: "হাসপাতালের নাম",
+        lblReqDate: "প্রয়োজনের তারিখ",
+        lblNotes: "অতিরিক্ত তথ্য",
+        reqConsentText: "অনুরোধ অনুমোদিত হলে দাতাদের সাথে যোগাযোগের জন্য নম্বর দেখানোর অনুমতি দিচ্ছি।",
+        btnSubmitReq: "অনুরোধ জমা দিন",
+        recentReqHeading: "সাম্প্রতিক রক্তের অনুরোধ",
+        approvedBadge: "যাচাইকৃত তালিকা",
+        loadingRequests: "অনুরোধ তালিকা লোড হচ্ছে...",
+        noRequests: "এই মুহূর্তে কোনো সক্রিয় অনুরোধ নেই।",
+        aboutTag: "আমাদের লক্ষ্য",
+        aboutTitle: "সারা বাংলাদেশে মানবতার বন্ধন",
+        aboutSub: "কোনো মধ্যস্থতা বা খরচ ছাড়াই দ্রুত ও নিরাপদে রক্তদাতা খুঁজে পেতে আমরা কাজ করছি।",
+        feat1Title: "জেলা ও উপজেলা পর্যায়ে সার্চ",
+        feat1Desc: "সকল ৮ বিভাগ, ৬৪ জেলা ও উপজেলা অনুযায়ী মুহূর্তেই নিকটস্থ রক্তদাতা খুঁজুন।",
+        feat2Title: "গোপনীয়তা ও সম্মতি সুরক্ষা",
+        feat2Desc: "দাতার সম্মতি ছাড়া নম্বর প্রদর্শন করা হয় না এবং বাসার সুনির্দিষ্ট ঠিকানা সংগ্রহ করা হয় না।",
+        feat3Title: "১০০% স্বেচ্ছাসেবী ও ফ্রি",
+        feat3Desc: "সম্পূর্ণ মানবতার কল্যাণে তৈরি—রক্তদান একটি স্বেচ্ছাসেবী ও বিনা মূল্যের সেবা।",
+        contactTag: "যোগাযোগ করুন",
+        contactTitle: "আমাদের সাথে যোগাযোগ",
+        contactSub: "যেকোনো প্রশ্ন বা জরুরি সহায়তার জন্য আমাদের বার্তা পাঠান।",
+        lblYourName: "আপনার নাম",
+        lblSubject: "বিষয়",
+        lblMessage: "বার্তা",
+        btnSendMsg: "বার্তা পাঠান",
+        lblPhoneHeading: "হেল্পলাইন নম্বর",
+        lblEmailHeading: "ইমেইল সাপোর্ট",
+        lblAddressHeading: "অফিসের ঠিকানা",
+        footerDesc: "বাংলাদেশ জুড়ে রোগীর পরিবার ও স্বেচ্ছাসেবী রক্তদাতাদের দ্রুত ও নিরাপদে যুক্ত করার নির্ভরযোগ্য মাধ্যম।",
+        quickLinks: "দ্রুত লিংক",
+        contactHeading: "যোগাযোগ",
+        socialHeading: "যুক্ত থাকুন",
+        authTitle: "অ্যাকাউন্ট যাচাইকরণ",
+        tabLogin: "লগইন",
+        tabRegister: "নিবন্ধন",
+        lblEmail: "ইমেইল ঠিকানা",
+        lblPassword: "পাসওয়ার্ড"
+      }
+    };
+
+    /* =========================================================================
+       UTILITIES & SECURITY HELPERS
+       ========================================================================= */
+    let currentLang = localStorage.getItem("bl_lang") || "en";
+    let currentUser = null;
+    let allPublicDonors = [];
+    let allPublicRequests = [];
+    let authMode = "login";
+
+    const el = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeBDPhone(raw) {
+      const cleaned = String(raw || "").replace(/[\s\-()]/g, "");
+      const match = cleaned.match(/^(?:\+?88)?(01[3-9]\d{8})$/);
+      return match ? match[1] : null;
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return currentLang === "bn" ? "উল্লেখ নেই" : "Not specified";
+      const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return escapeHtml(dateStr);
+      return d.toLocaleDateString(currentLang === "bn" ? "bn-BD" : "en-GB", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+    }
+
+    function showToast(message, type = "info") {
+      const container = el("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      const span = document.createElement("span");
+      span.textContent = message;
+      const closeBtn = document.createElement("button");
+      closeBtn.textContent = "×";
+      closeBtn.style.cssText = "background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;";
+      closeBtn.onclick = () => toast.remove();
+      toast.append(span, closeBtn);
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4500);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("bl_lang", lang);
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const key = node.getAttribute("data-i18n");
+        if (dict[key]) node.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-label").forEach((node) => {
+        node.textContent = lang === "en" ? "বাংলা" : "English";
+      });
+      renderDonors(filterDonorsList());
+      renderRequests();
+    }
+
+    /* =========================================================================
+       CASCADING BANGLADESH LOCATION DROPDOWNS
+       ========================================================================= */
+    function setupLocationCascade(divId, distId, upaId, defaultOptLabel) {
+      const divSel = el(divId);
+      const distSel = el(distId);
+      const upaSel = el(upaId);
+
+      const populateDivisions = () => {
+        divSel.innerHTML = `<option value="">${defaultOptLabel ? "All Divisions" : "Select Division"}</option>`;
+        Object.keys(BD_LOCATIONS).forEach((div) => {
+          const opt = document.createElement("option");
+          opt.value = div;
+          opt.textContent = div;
+          divSel.appendChild(opt);
+        });
+      };
+
+      const populateDistricts = (division) => {
+        distSel.innerHTML = `<option value="">${defaultOptLabel ? "All Districts" : "Select District"}</option>`;
+        upaSel.innerHTML = `<option value="">${defaultOptLabel ? "All Upazilas" : "Select Upazila"}</option>`;
+        if (!division || !BD_LOCATIONS[division]) return;
+        Object.keys(BD_LOCATIONS[division]).sort().forEach((dist) => {
+          const opt = document.createElement("option");
+          opt.value = dist;
+          opt.textContent = dist;
+          distSel.appendChild(opt);
+        });
+      };
+
+      const populateUpazilas = (division, district) => {
+        upaSel.innerHTML = `<option value="">${defaultOptLabel ? "All Upazilas" : "Select Upazila"}</option>`;
+        if (!division || !district || !BD_LOCATIONS[division]?.[district]) return;
+        BD_LOCATIONS[division][district].forEach((upa) => {
+          const opt = document.createElement("option");
+          opt.value = upa;
+          opt.textContent = upa;
+          upaSel.appendChild(opt);
+        });
+      };
+
+      populateDivisions();
+      divSel.addEventListener("change", () => populateDistricts(divSel.value));
+      distSel.addEventListener("change", () => populateUpazilas(divSel.value, distSel.value));
+
+      return { populateDistricts, populateUpazilas };
+    }
+
+    const searchCascade = setupLocationCascade("searchDivision", "searchDistrict", "searchUpazila", true);
+    const donorCascade = setupLocationCascade("donorDivision", "donorDistrict", "donorUpazila", false);
+    const reqCascade = setupLocationCascade("reqDivision", "reqDistrict", "reqUpazila", false);
+
+    /* =========================================================================
+       MOBILE MENU & LANGUAGE TOGGLE
+       ========================================================================= */
+    const hamburgerBtn = el("hamburgerBtn");
+    const mobileMenu = el("mobileMenu");
+
+    hamburgerBtn.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      hamburgerBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    [el("langToggleDesktop"), el("langToggleMobile")].forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(currentLang === "en" ? "bn" : "en"));
+    });
+
+    /* =========================================================================
+       AUTH MODAL & FIREBASE AUTHENTICATION
+       ========================================================================= */
+    function openAuthModal(mode = "login") {
+      authMode = mode;
+      el("tabLogin").classList.toggle("active", mode === "login");
+      el("tabRegister").classList.toggle("active", mode === "register");
+      el("authNameWrap").classList.toggle("hidden", mode === "login");
+      el("authSubmitBtn").textContent = mode === "login" ? I18N[currentLang].tabLogin : I18N[currentLang].tabRegister;
+      el("authModal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      el("authModal").classList.remove("open");
+    }
+
+    el("authBtnDesktop").onclick = () => openAuthModal("login");
+    el("authBtnMobile").onclick = () => { mobileMenu.classList.remove("open"); openAuthModal("login"); };
+    el("openAuthFromDonorBtn").onclick = () => openAuthModal("register");
+    el("closeAuthModal").onclick = closeAuthModal;
+    el("tabLogin").onclick = () => openAuthModal("login");
+    el("tabRegister").onclick = () => openAuthModal("register");
+
+    el("authModal").addEventListener("click", (e) => {
+      if (e.target === el("authModal")) closeAuthModal();
+    });
+
+    el("closeContactModal").onclick = () => el("contactDonorModal").classList.remove("open");
+    el("contactDonorModal").addEventListener("click", (e) => {
+      if (e.target === el("contactDonorModal")) el("contactDonorModal").classList.remove("open");
+    });
+
+    el("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isFirebaseConfigured) {
+        return showToast("Please configure Firebase credentials in index.html first.", "error");
+      }
+      const email = el("authEmail").value.trim();
+      const password = el("authPassword").value;
+      const fullName = el("authName").value.trim();
+
+      if (!isValidEmail(email)) return showToast("Please enter a valid email address.", "error");
+      if (password.length < 6) return showToast("Password must be at least 6 characters.", "error");
+      if (authMode === "register" && fullName.length < 2) return showToast("Please enter your full name.", "error");
+
+      try {
+        el("authSubmitBtn").disabled = true;
+        if (authMode === "register") {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(cred.user, { displayName: fullName });
+          await set(ref(db, `users/${cred.user.uid}`), {
+            name: fullName,
+            email: email,
+            role: "user",
+            createdAt: serverTimestamp()
+          });
+          showToast("Account created successfully! You can now register as a donor.", "success");
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast("Welcome back! Logged in successfully.", "success");
+        }
+        el("authForm").reset();
+        closeAuthModal();
+      } catch (err) {
+        showToast(err.message || "Authentication failed.", "error");
+      } finally {
+        el("authSubmitBtn").disabled = false;
+      }
+    });
+
+    const handleLogout = async () => {
+      if (!auth) return;
+      await signOut(auth);
+      showToast("Logged out successfully.", "success");
+    };
+    el("logoutBtnDesktop").onclick = handleLogout;
+    el("logoutBtnMobile").onclick = handleLogout;
+
+    /* =========================================================================
+       DONOR SEARCH & RENDERING
+       ========================================================================= */
+    function filterDonorsList() {
+      const bg = el("searchBloodGroup").value;
+      const div = el("searchDivision").value;
+      const dist = el("searchDistrict").value;
+      const upa = el("searchUpazila").value;
+
+      return allPublicDonors.filter((d) => {
+        if (d.active === false) return false;
+        if (bg && d.bloodGroup !== bg) return false;
+        if (div && d.division !== div) return false;
+        if (dist && d.district !== dist) return false;
+        if (upa && d.upazila !== upa) return false;
+        return true;
+      });
+    }
+
+    function openDonorContactModal(donor) {
+      const body = el("contactModalBody");
+      body.innerHTML = "";
+      el("contactModalTitle").textContent = currentLang === "bn" ? "রক্তদাতার যোগাযোগ তথ্য" : "Donor Contact Information";
+
+      const info = document.createElement("div");
+      info.innerHTML = `
+        <p style="font-weight:700;font-size:1.05rem;color:var(--secondary);margin-bottom:4px;">${escapeHtml(donor.name)} <span class="badge badge-primary">${escapeHtml(donor.bloodGroup)}</span></p>
+        <p style="font-size:0.9rem;color:var(--text-muted);">${escapeHtml(donor.upazila)}, ${escapeHtml(donor.district)}, ${escapeHtml(donor.division)}</p>
+      `;
+      body.appendChild(info);
+
+      if (donor.showContactConsent && donor.contactPhone) {
+        const phoneBox = document.createElement("div");
+        phoneBox.style.cssText = "background:var(--primary-soft);border:1px solid var(--primary-border);padding:14px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;";
+        phoneBox.innerHTML = `
+          <div>
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Verified Mobile Number</div>
+            <div style="font-size:1.15rem;font-weight:800;color:var(--primary-dark);">${escapeHtml(donor.contactPhone)}</div>
+          </div>
+          <a href="tel:${escapeHtml(donor.contactPhone)}" class="btn btn-primary btn-sm">Call Now</a>
+        `;
+        body.appendChild(phoneBox);
+      } else {
+        const privateNote = document.createElement("div");
+        privateNote.style.cssText = "background:var(--bg-soft);border:1px solid var(--border);padding:14px;border-radius:12px;font-size:0.9rem;color:var(--text);";
+        privateNote.textContent = currentLang === "bn"
+          ? "এই রক্তদাতা প্রাইভেসি সেটিংস অনুযায়ী সরাসরি মোবাইল নম্বর গোপন রেখেছেন। অনুগ্রহ করে রক্তের অনুরোধ ফর্মের মাধ্যমে আবেদন করুন।"
+          : "This donor keeps their phone number private per consent settings. Please submit a Blood Request so our team or available donors can reach out.";
+        body.appendChild(privateNote);
+      }
+      el("contactDonorModal").classList.add("open");
+    }
+
+    function renderDonors(list) {
+      const grid = el("donorsGrid");
+      const empty = el("donorsEmpty");
+      const loading = el("donorsLoading");
+      loading.classList.add("hidden");
+      grid.innerHTML = "";
+
+      if (!list.length) {
+        grid.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.classList.remove("hidden");
+
+      list.forEach((donor) => {
+        const card = document.createElement("article");
+        card.className = "donor-card";
+
+        const isAvail = donor.availability === "available";
+        const availLabel = isAvail
+          ? (currentLang === "bn" ? "রক্তদানে প্রস্তুত" : "Available")
+          : (currentLang === "bn" ? "বর্তমানে অনুপলব্ধ" : "Unavailable");
+
+        card.innerHTML = `
+          <div class="donor-top">
+            <div>
+              <div class="donor-name">${escapeHtml(donor.name)}</div>
+              <div class="status-row" style="margin-top:6px;">
+                <span class="badge ${isAvail ? "badge-success" : "badge-muted"}">● ${availLabel}</span>
+                ${donor.verified ? `<span class="badge badge-primary">✓ Verified</span>` : ""}
+              </div>
+            </div>
+            <div class="blood-badge">${escapeHtml(donor.bloodGroup)}</div>
+          </div>
+          <div class="meta-list">
+            <div class="meta-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span><strong>${escapeHtml(donor.district)}</strong>, ${escapeHtml(donor.upazila)}</span></div>
+            <div class="meta-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span>${currentLang === "bn" ? "শেষ রক্তদান:" : "Last Donation:"} ${formatDate(donor.lastDonationDate)}</span></div>
+          </div>
+        `;
+
+        const footer = document.createElement("div");
+        footer.className = "donor-footer";
+        const consentBadge = document.createElement("span");
+        consentBadge.style.cssText = "font-size:0.78rem;color:var(--text-muted);";
+        consentBadge.textContent = donor.showContactConsent
+          ? (currentLang === "bn" ? "নম্বর দৃশ্যমান" : "Direct Contact")
+          : (currentLang === "bn" ? "গোপনীয় প্রোফাইল" : "Private Contact");
+
+        const contactBtn = document.createElement("button");
+        contactBtn.type = "button";
+        contactBtn.className = "btn btn-outline btn-sm";
+        contactBtn.textContent = currentLang === "bn" ? "যোগাযোগ" : "Contact";
+        contactBtn.onclick = () => openDonorContactModal(donor);
+
+        footer.append(consentBadge, contactBtn);
+        card.appendChild(footer);
+        grid.appendChild(card);
+      });
+    }
+
+    el("donorSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      renderDonors(filterDonorsList());
+    });
+
+    el("resetSearchBtn").addEventListener("click", () => {
+      el("searchBloodGroup").value = "";
+      el("searchDivision").value = "";
+      searchCascade.populateDistricts("");
+      renderDonors(filterDonorsList());
+    });
+
+    document.querySelectorAll("#quickBloodChips .blood-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        el("searchBloodGroup").value = chip.dataset.group;
+        renderDonors(filterDonorsList());
+        el("find-donors").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    /* =========================================================================
+       BECOME A DONOR FORM (WITH DUPLICATE PREVENTION)
+       ========================================================================= */
+    el("donorRegisterForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isFirebaseConfigured) {
+        return showToast("Firebase is not configured yet. Add your Firebase config in index.html.", "error");
+      }
+      if (!currentUser) {
+        showToast("Please login or create an account first to verify your registration.", "error");
+        return openAuthModal("register");
+      }
+
+      const name = el("donorName").value.trim();
+      const mobile = normalizeBDPhone(el("donorMobile").value);
+      const email = el("donorEmail").value.trim();
+      const bloodGroup = el("donorBloodGroup").value;
+      const division = el("donorDivision").value;
+      const district = el("donorDistrict").value;
+      const upazila = el("donorUpazila").value;
+      const lastDonationDate = el("donorLastDate").value;
+      const availability = el("donorAvailability").value;
+      const showContactConsent = el("donorConsent").checked;
+
+      if (name.length < 2) return showToast("Please enter a valid full name.", "error");
+      if (!mobile) return showToast("Enter a valid Bangladesh mobile number (e.g. 017XXXXXXXX).", "error");
+      if (email && !isValidEmail(email)) return showToast("Enter a valid email address or leave blank.", "error");
+      if (!bloodGroup || !division || !district || !upazila) {
+        return showToast("Please select blood group, division, district, and upazila.", "error");
+      }
+
+      try {
+        el("donorSubmitBtn").disabled = true;
+
+        // Duplicate mobile check via donor_phones/{mobile}
+        const phoneRef = ref(db, `donor_phones/${mobile}`);
+        const phoneSnap = await get(phoneRef);
+        if (phoneSnap.exists() && phoneSnap.val() !== currentUser.uid) {
+          el("donorSubmitBtn").disabled = false;
+          return showToast("This mobile number is already registered with another donor account.", "error");
+        }
+
+        // Save public donor record (ONLY include phone if explicit consent given)
+        const existingSnap = await get(ref(db, `donors/${currentUser.uid}`));
+        const existing = existingSnap.exists() ? existingSnap.val() : {};
+
+        await set(ref(db, `donors/${currentUser.uid}`), {
+          name,
+          bloodGroup,
+          division,
+          district,
+          upazila,
+          lastDonationDate: lastDonationDate || "",
+          availability,
+          showContactConsent,
+          contactPhone: showContactConsent ? mobile : "",
+          verified: Boolean(existing.verified),
+          active: existing.active !== false,
+          createdAt: existing.createdAt || serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+
+        // Save private contact info strictly in owner/admin-only node
+        await set(ref(db, `donor_private/${currentUser.uid}`), {
+          uid: currentUser.uid,
+          name,
+          mobile,
+          email: email || currentUser.email || "",
+          updatedAt: serverTimestamp()
+        });
+
+        // Reserve mobile number to prevent duplicates
+        await set(phoneRef, currentUser.uid);
+
+        showToast("Donor profile saved successfully! Thank you for saving lives.", "success");
+      } catch (err) {
+        showToast(err.message || "Could not save donor profile.", "error");
+      } finally {
+        el("donorSubmitBtn").disabled = false;
+      }
+    });
+
+    /* =========================================================================
+       BLOOD REQUEST SUBMISSION & FEED
+       ========================================================================= */
+    function renderRequests() {
+      const listEl = el("requestsList");
+      const loading = el("requestsLoading");
+      const empty = el("requestsEmpty");
+      loading.classList.add("hidden");
+      listEl.innerHTML = "";
+
+      const visible = allPublicRequests
+        .filter((r) => r.status === "approved" || r.status === "completed")
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+        .slice(0, 8);
+
+      if (!visible.length) {
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      visible.forEach((reqItem) => {
+        const card = document.createElement("article");
+        card.className = "donor-card";
+        const isDone = reqItem.status === "completed";
+
+        card.innerHTML = `
+          <div class="donor-top">
+            <div>
+              <div class="donor-name">${escapeHtml(reqItem.patientDisplayName)}</div>
+              <div class="status-row" style="margin-top:6px;">
+                <span class="badge ${isDone ? "badge-success" : "badge-warning"}">${isDone ? "✓ Completed" : "● Urgent Need"}</span>
+                <span class="badge badge-muted">${escapeHtml(reqItem.bags)} Bag(s)</span>
+              </div>
+            </div>
+            <div class="blood-badge">${escapeHtml(reqItem.bloodGroup)}</div>
+          </div>
+          <div class="meta-list">
+            <div class="meta-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" style="flex-shrink:0;"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 13v.01"/><path d="M9 17v.01"/></svg> <span><strong>${escapeHtml(reqItem.hospital)}</strong></span></div>
+            <div class="meta-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>${escapeHtml(reqItem.upazila)}, ${escapeHtml(reqItem.district)}</span></div>
+            <div class="meta-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span>${currentLang === "bn" ? "প্রয়োজনের তারিখ:" : "Needed By:"} ${formatDate(reqItem.requiredDate)}</span></div>
+            ${reqItem.notes ? `<div class="meta-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span>${escapeHtml(reqItem.notes)}</span></div>` : ""}
+          </div>
+        `;
+
+        const footer = document.createElement("div");
+        footer.className = "donor-footer";
+        const dateSpan = document.createElement("span");
+        dateSpan.style.cssText = "font-size:0.78rem;color:var(--text-muted);";
+        dateSpan.textContent = reqItem.division;
+
+        const respBtn = document.createElement("button");
+        respBtn.type = "button";
+        respBtn.className = "btn btn-primary btn-sm";
+        respBtn.textContent = currentLang === "bn" ? "সাড়া দিন" : "Respond";
+        respBtn.onclick = () => {
+          const body = el("contactModalBody");
+          el("contactModalTitle").textContent = currentLang === "bn" ? "রক্তের অনুরোধে সাড়া দিন" : "Respond to Blood Request";
+          body.innerHTML = `
+            <p style="font-weight:700;color:var(--secondary);">${escapeHtml(reqItem.patientDisplayName)} — <span class="badge badge-primary">${escapeHtml(reqItem.bloodGroup)} (${escapeHtml(reqItem.bags)} Bag)</span></p>
+            <p style="font-size:0.9rem;color:var(--text-muted);">Hospital: ${escapeHtml(reqItem.hospital)} (${escapeHtml(reqItem.upazila)}, ${escapeHtml(reqItem.district)})</p>
+            ${reqItem.showContactConsent && reqItem.contactPhone
+              ? `<div style="background:var(--primary-soft);border:1px solid var(--primary-border);padding:14px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <div><div style="font-size:0.78rem;color:var(--text-muted);">Attendant Mobile</div><div style="font-size:1.15rem;font-weight:800;color:var(--primary-dark);">${escapeHtml(reqItem.contactPhone)}</div></div>
+                  <a href="tel:${escapeHtml(reqItem.contactPhone)}" class="btn btn-primary btn-sm">Call Attendant</a>
+                </div>`
+              : `<div style="background:var(--bg-soft);padding:12px;border-radius:10px;font-size:0.9rem;">Contact number is hidden. Please contact helpline support to coordinate.</div>`
+            }
+          `;
+          el("contactDonorModal").classList.add("open");
+        };
+
+        footer.append(dateSpan, respBtn);
+        card.appendChild(footer);
+        listEl.appendChild(card);
+      });
+    }
+
+    el("bloodRequestForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isFirebaseConfigured) {
+        return showToast("Firebase is not configured yet. Add your Firebase config in index.html.", "error");
+      }
+
+      const patientName = el("reqPatientName").value.trim();
+      const phone = normalizeBDPhone(el("reqPhone").value);
+      const bloodGroup = el("reqBloodGroup").value;
+      const bags = parseInt(el("reqBags").value, 10);
+      const hospital = el("reqHospital").value.trim();
+      const division = el("reqDivision").value;
+      const district = el("reqDistrict").value;
+      const upazila = el("reqUpazila").value;
+      const requiredDate = el("reqDate").value;
+      const notes = el("reqNotes").value.trim();
+      const showContactConsent = el("reqConsent").checked;
+
+      if (patientName.length < 2) return showToast("Please enter patient name.", "error");
+      if (!phone) return showToast("Enter a valid Bangladesh contact number.", "error");
+      if (!bloodGroup || !division || !district || !upazila || !hospital || !requiredDate) {
+        return showToast("Please complete all required fields.", "error");
+      }
+      if (Number.isNaN(bags) || bags < 1 || bags > 10) return showToast("Required bags must be between 1 and 10.", "error");
+
+      try {
+        const newRef = push(ref(db, "blood_requests"));
+        await set(newRef, {
+          patientDisplayName: patientName,
+          contactPhone: showContactConsent ? phone : "",
+          privatePhone: phone,
+          showContactConsent,
+          bloodGroup,
+          bags,
+          hospital,
+          division,
+          district,
+          upazila,
+          requiredDate,
+          notes,
+          status: "pending",
+          submittedBy: currentUser ? currentUser.uid : "guest",
+          createdAt: serverTimestamp()
+        });
+        el("bloodRequestForm").reset();
+        el("reqBags").value = "1";
+        showToast("Blood request submitted! It will appear in the verified feed once approved.", "success");
+      } catch (err) {
+        showToast(err.message || "Failed to submit blood request.", "error");
+      }
+    });
+
+    /* =========================================================================
+       CONTACT FORM
+       ========================================================================= */
+    el("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isFirebaseConfigured) {
+        return showToast("Firebase is not configured yet.", "error");
+      }
+      const name = el("contactName").value.trim();
+      const contact = el("contactPhone").value.trim();
+      const subject = el("contactSubject").value.trim();
+      const message = el("contactMessage").value.trim();
+
+      if (name.length < 2 || contact.length < 5 || subject.length < 2 || message.length < 5) {
+        return showToast("Please fill out all contact fields properly.", "error");
+      }
+
+      try {
+        const msgRef = push(ref(db, "contact_messages"));
+        await set(msgRef, {
+          name,
+          contact,
+          subject,
+          message,
+          resolved: false,
+          createdAt: serverTimestamp()
+        });
+        el("contactForm").reset();
+        showToast("Thank you! Your message has been sent to our team.", "success");
+      } catch (err) {
+        showToast(err.message || "Could not send message.", "error");
+      }
+    });
+
+    /* =========================================================================
+       REALTIME FIREBASE LISTENERS & AUTH STATE
+       ========================================================================= */
+    function updateStatsUI() {
+      const activeDonors = allPublicDonors.filter((d) => d.active !== false);
+      const availDonors = activeDonors.filter((d) => d.availability === "available");
+      const completedReqs = allPublicRequests.filter((r) => r.status === "completed");
+
+      el("statTotalDonors").textContent = activeDonors.length;
+      el("statAvailable").textContent = availDonors.length;
+      el("statTotalRequests").textContent = allPublicRequests.length;
+      el("statCompleted").textContent = completedReqs.length;
+    }
+
+    if (isFirebaseConfigured) {
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        const loggedIn = Boolean(user);
+
+        el("authBtnDesktop").classList.toggle("hidden", loggedIn);
+        el("userChipDesktop").classList.toggle("hidden", !loggedIn);
+        el("authBtnMobile").classList.toggle("hidden", loggedIn);
+        el("userChipMobile").classList.toggle("hidden", !loggedIn);
+        el("openAuthFromDonorBtn").classList.toggle("hidden", loggedIn);
+
+        if (user) {
+          const display = user.displayName || user.email;
+          el("userNameDesktop").textContent = display;
+          el("userNameMobile").textContent = display;
+          el("donorAuthStatusText").textContent = `Verified as ${display}. You can register or update your single donor profile below.`;
+
+          // Pre-fill donor form if user already has a profile
+          try {
+            const [pubSnap, privSnap] = await Promise.all([
+              get(ref(db, `donors/${user.uid}`)),
+              get(ref(db, `donor_private/${user.uid}`))
+            ]);
+            if (pubSnap.exists()) {
+              const d = pubSnap.val();
+              const priv = privSnap.exists() ? privSnap.val() : {};
+              el("donorName").value = d.name || "";
+              el("donorMobile").value = priv.mobile || d.contactPhone || "";
+              el("donorEmail").value = priv.email || user.email || "";
+              el("donorBloodGroup").value = d.bloodGroup || "";
+              el("donorDivision").value = d.division || "";
+              donorCascade.populateDistricts(d.division || "");
+              el("donorDistrict").value = d.district || "";
+              donorCascade.populateUpazilas(d.division || "", d.district || "");
+              el("donorUpazila").value = d.upazila || "";
+              el("donorLastDate").value = d.lastDonationDate || "";
+              el("donorAvailability").value = d.availability || "available";
+              el("donorConsent").checked = Boolean(d.showContactConsent);
+              el("donorSubmitBtn").textContent = currentLang === "bn" ? "ডোনার প্রোফাইল আপডেট করুন" : "Update Donor Profile";
+            }
+          } catch (_) { /* ignore */ }
+        } else {
+          el("donorAuthStatusText").textContent = I18N[currentLang].accountVerifySub;
+          el("donorSubmitBtn").textContent = I18N[currentLang].btnSaveDonor;
+        }
+      });
+
+      // Listen to public donors
+      onValue(ref(db, "donors"), (snapshot) => {
+        const data = snapshot.val() || {};
+        allPublicDonors = Object.entries(data).map(([id, val]) => ({ id, ...val }));
+        renderDonors(filterDonorsList());
+        updateStatsUI();
+      });
+
+      // Listen to approved/completed blood requests (and stats)
+      onValue(ref(db, "blood_requests"), (snapshot) => {
+        const data = snapshot.val() || {};
+        allPublicRequests = Object.entries(data).map(([id, val]) => ({ id, ...val }));
+        renderRequests();
+        updateStatsUI();
+      });
+
+      // Listen to website settings
+      onValue(ref(db, "website_settings"), (snapshot) => {
+        const s = snapshot.val();
+        if (!s) return;
+        if (s.siteName) {
+          el("navSiteName").textContent = s.siteName;
+          el("footerSiteName").textContent = s.siteName;
+          el("footerCopyName").textContent = s.siteName;
+          document.title = `${s.siteName} | Donate Blood, Save Lives`;
+        }
+        if (s.phone) {
+          el("displayContactPhone").textContent = s.phone;
+          el("footerPhone").textContent = s.phone;
+        }
+        if (s.email) {
+          el("displayContactEmail").textContent = s.email;
+          el("footerEmail").textContent = s.email;
+        }
+        if (s.address) {
+          el("displayContactAddress").textContent = s.address;
+          el("footerAddress").textContent = s.address;
+        }
+        if (s.announcementActive && s.announcementText) {
+          el("announcementText").textContent = s.announcementText;
+          el("announcementBar").classList.add("active");
+        } else {
+          el("announcementBar").classList.remove("active");
+        }
+      });
+    } else {
+      el("donorsLoading").classList.add("hidden");
+      el("donorsEmpty").classList.remove("hidden");
+      el("requestsLoading").classList.add("hidden");
+      el("requestsEmpty").classList.remove("hidden");
+    }
+
+    el("yearNow").textContent = new Date().getFullYear();
+    el("reqDate").min = new Date().toISOString().split("T")[0];
+    applyLanguage(currentLang);
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+
+  <!-- Google Structured Data (Schema Markup) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Life Drop",
+    "url": "https://yourdomain.com/",
+    "logo": "https://yourdomain.com/icon-512.png",
+    "description": "Voluntary blood donation and donor finder platform across all 64 districts of Bangladesh.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Bangladesh"
+    }
+  }
+  </script>
+</body>
+</html>
