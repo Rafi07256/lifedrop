@@ -1341,8 +1341,8 @@
       <div class="card" style="max-width:860px;margin:0 auto;">
         <div id="donorAccountNotice" style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
           <div style="font-size:0.9rem;color:var(--secondary);">
-            <strong data-i18n="accountVerifyTitle">Account Verification:</strong>
-            <span id="donorAuthStatusText" data-i18n="accountVerifySub">Please login or create an account to register/update your donor profile securely.</span>
+            <strong>Quick Registration:</strong>
+            <span id="donorAuthStatusText">Anyone can register as a blood donor directly without an account. (Login is optional if you want to edit your profile later.)</span>
           </div>
           <button type="button" id="openAuthFromDonorBtn" class="btn btn-outline btn-sm" data-i18n="navLogin">Login / Register</button>
         </div>
@@ -1719,6 +1719,7 @@
       getAuth,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
+      signInAnonymously,
       updateProfile,
       signOut,
       onAuthStateChanged
@@ -2411,11 +2412,6 @@
       if (!isFirebaseConfigured) {
         return showToast("Firebase is not configured yet. Add your Firebase config in index.html.", "error");
       }
-      if (!currentUser) {
-        showToast("Please login or create an account first to verify your registration.", "error");
-        return openAuthModal("register");
-      }
-
       const name = el("donorName").value.trim();
       const mobile = normalizeBDPhone(el("donorMobile").value);
       const email = el("donorEmail").value.trim();
@@ -2437,19 +2433,27 @@
       try {
         el("donorSubmitBtn").disabled = true;
 
+        let activeUser = currentUser;
+        if (!activeUser) {
+          const anonCred = await signInAnonymously(auth);
+          activeUser = anonCred.user;
+        }
+
+        const isGuest = activeUser.isAnonymous;
+        const donorId = isGuest ? push(ref(db, "donors")).key : activeUser.uid;
+
         // Duplicate mobile check via donor_phones/{mobile}
         const phoneRef = ref(db, `donor_phones/${mobile}`);
         const phoneSnap = await get(phoneRef);
-        if (phoneSnap.exists() && phoneSnap.val() !== currentUser.uid) {
+        if (phoneSnap.exists() && phoneSnap.val() !== donorId) {
           el("donorSubmitBtn").disabled = false;
-          return showToast("This mobile number is already registered with another donor account.", "error");
+          return showToast("This mobile number is already registered as a donor.", "error");
         }
 
-        // Save public donor record (ONLY include phone if explicit consent given)
-        const existingSnap = await get(ref(db, `donors/${currentUser.uid}`));
-        const existing = existingSnap.exists() ? existingSnap.val() : {};
+        const existingSnap = isGuest ? null : await get(ref(db, `donors/${donorId}`));
+        const existing = existingSnap && existingSnap.exists() ? existingSnap.val() : {};
 
-        await set(ref(db, `donors/${currentUser.uid}`), {
+        await set(ref(db, `donors/${donorId}`), {
           name,
           bloodGroup,
           division,
@@ -2461,23 +2465,26 @@
           contactPhone: showContactConsent ? mobile : "",
           verified: Boolean(existing.verified),
           active: existing.active !== false,
+          createdBy: activeUser.uid,
           createdAt: existing.createdAt || serverTimestamp(),
           updatedAt: serverTimestamp()
         });
 
-        // Save private contact info strictly in owner/admin-only node
-        await set(ref(db, `donor_private/${currentUser.uid}`), {
-          uid: currentUser.uid,
+        await set(ref(db, `donor_private/${donorId}`), {
+          uid: activeUser.uid,
           name,
           mobile,
-          email: email || currentUser.email || "",
+          email: email || activeUser.email || "",
           updatedAt: serverTimestamp()
         });
 
-        // Reserve mobile number to prevent duplicates
-        await set(phoneRef, currentUser.uid);
+        await set(phoneRef, donorId);
 
-        showToast("Donor profile saved successfully! Thank you for saving lives.", "success");
+        if (isGuest) {
+          el("donorRegisterForm").reset();
+          donorCascade.populateDistricts("");
+        }
+        showToast("Donor registered successfully! Thank you for saving lives.", "success");
       } catch (err) {
         showToast(err.message || "Could not save donor profile.", "error");
       } finally {
@@ -2666,7 +2673,7 @@
     if (isFirebaseConfigured) {
       onAuthStateChanged(auth, async (user) => {
         currentUser = user;
-        const loggedIn = Boolean(user);
+        const loggedIn = Boolean(user && !user.isAnonymous);
 
         el("authBtnDesktop").classList.toggle("hidden", loggedIn);
         el("userChipDesktop").classList.toggle("hidden", !loggedIn);
@@ -2674,7 +2681,7 @@
         el("userChipMobile").classList.toggle("hidden", !loggedIn);
         el("openAuthFromDonorBtn").classList.toggle("hidden", loggedIn);
 
-        if (user) {
+        if (loggedIn) {
           const display = user.displayName || user.email;
           el("userNameDesktop").textContent = display;
           el("userNameMobile").textContent = display;
