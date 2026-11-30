@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Developer Profile & Support Page - Creator of Rokto Nir Bangladesh Blood Donor Network." />
+  <title>Developer Profile | Dev Rafi — Rokto Nir</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --primary-soft: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0f172a;
+      --text: #334155;
+      --text-muted: #64748b;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.1);
+      --shadow-red: 0 12px 26px -8px rgba(220, 38, 38, 0.35);
+      --transition: all 0.22s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    svg { display: block; flex-shrink: 0; }
+
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 768px) { .container { padding: 0 24px; } }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-red);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1.08rem; color: var(--secondary); line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+
+    .nav-links { display: none; list-style: none; align-items: center; gap: 24px; }
+    .nav-links a { font-size: 0.92rem; font-weight: 500; color: var(--text); transition: var(--transition); }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta { display: none; align-items: center; gap: 10px; }
+
+    .hamburger {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    @media (min-width: 900px) {
+      .nav-links, .nav-cta { display: flex; }
+      .hamburger { display: none; }
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 68px 0 0 0;
+      background: #fff;
+      z-index: 899;
+      padding: 20px 16px;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a.m-link {
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow-red); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary-border); box-shadow: var(--shadow-sm); }
+    .btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .btn-ghost { background: var(--bg-soft); color: var(--secondary); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--secondary); }
+    .btn-sm { min-height: 36px; padding: 7px 14px; font-size: 0.84rem; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(254, 226, 226, 0.72), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(254, 242, 242, 0.92), transparent 45%),
+        linear-gradient(180deg, #fff8f8 0%, #ffffff 100%);
+    }
+    @media (min-width: 768px) { .hero { padding: 68px 0 76px; } }
+
+    .hero-grid { display: grid; gap: 30px; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 44px; } }
+
+    .hero-left { text-align: center; }
+    @media (min-width: 900px) { .hero-left { text-align: left; } }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.14;
+      color: var(--secondary);
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero-desc {
+      font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 26px;
+    }
+    @media (min-width: 900px) { .hero-desc { margin: 0 0 26px; } }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 480px) { .hero-actions { flex-direction: row; flex-wrap: wrap; } }
+    @media (min-width: 900px) { .hero-actions { justify-content: flex-start; } }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .trust-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-red);
+      flex-shrink: 0;
+    }
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    .profile-meta { display: grid; gap: 10px; font-size: 0.88rem; margin-bottom: 18px; }
+    .meta-row { display: flex; align-items: center; gap: 10px; color: var(--text); }
+
+    /* Sections */
+    .section { padding: 54px 0; }
+    .section-soft { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    @media (min-width: 768px) { .section { padding: 72px 0; } }
+
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 32px; }
+    .sec-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .sec-title { font-size: clamp(1.5rem, 3.8vw, 2.15rem); font-weight: 800; color: var(--secondary); line-height: 1.2; margin-bottom: 8px; }
+    .sec-sub { color: var(--text-muted); font-size: 0.96rem; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 860px) { .grid-2 { grid-template-columns: 1.1fr 0.9fr; align-items: stretch; } }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .card:hover { border-color: var(--primary-border); box-shadow: var(--shadow); transform: translateY(-2px); }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tech-tag {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Support / Donate Box */
+    .support-card {
+      background: linear-gradient(135deg, #fffafa 0%, #ffffff 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 768px) { .support-card { padding: 34px; } }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+    @media (min-width: 560px) { .tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .tier-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .tier-btn:hover, .tier-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+    .tier-amount { font-size: 1.18rem; font-weight: 800; color: var(--primary-dark); }
+    .tier-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+    .support-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 540px) { .support-actions { flex-direction: row; } }
+
+    /* Footer */
+    .footer {
+      background: var(--secondary);
+      color: #94a3b8;
+      padding: 28px 0;
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      left: 16px;
+      max-width: 340px;
+      margin-left: auto;
+      background: var(--secondary);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--success);
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 5.5 9.8 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 9.8 12 2.5 12 2.5z" fill="#ffffff"/>
+            <path d="M7.5 15h2.1l1.3-2.8 2.1 5.2 1.4-2.4h2.1" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rokto Nir</div>
+          <div class="brand-sub">Developer  Rafi • Rokto Nir</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="index.html" class="btn btn-ghost btn-sm">Rokto Nir Site</a>
+        <a href="https://www.supportkori.com/amrname36" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Support Me
+        </a>
+      </div>
+
+      <button type="button" class="hamburger" id="menuBtn" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+    <a href="#about" class="m-link">About Developer</a>
+    <a href="#skills" class="m-link">Technical Skills</a>
+    <a href="#projects" class="m-link">Featured Projects</a>
+    <a href="#support" class="m-link">Support & Donate</a>
+    <a href="index.html" class="btn btn-ghost btn-block" style="margin-top:8px;">← Back to Rokto Nir</a>
+    <a href="https://www.supportkori.com/amrname36" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Support on SupportKori</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="about" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <div class="pill">
+          <span class="dot"></span>
+          <span>Developer of Rokto Nir Bangladesh</span>
+        </div>
+        <h1>Building Clean &amp; <span>Helpful Web Apps</span> for People</h1>
+        <p class="hero-desc">
+          Hi, I am <strong>Dev Rafi</strong> — a passionate web developer focused on fast, mobile-first, real-world web platforms like <strong>Rokto Nir</strong> to solve everyday problems across Bangladesh.
+        </p>
+        <div class="hero-actions">
+          <a href="https://www.supportkori.com/amrname36" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Support My Work →
+          </a>
+          <a href="#projects" class="btn btn-outline">Explore Projects →</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Clean Code
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            Mobile First
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Secure Apps
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Bangladesh
+          </div>
+        </div>
+      </div>
+
+      <!-- Developer Profile Card -->
+      <aside class="profile-card">
+        <div class="avatar-row">
+          <div class="avatar">DR</div>
+          <div>
+            <h2 style="font-size:1.22rem;color:var(--secondary);line-height:1.2;">Dev Rafi</h2>
+            <p style="font-size:0.84rem;color:var(--text-muted);">@Rejoneahmmed • Web Developer</p>
+            <span class="badge-verified">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified Developer
+            </span>
+          </div>
+        </div>
+
+        <div class="profile-meta">
+          <div class="meta-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Based in <strong>Bangladesh</strong></span>
+          </div>
+          <div class="meta-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span>Lead Developer — <strong>Rokto Nir</strong></span>
+          </div>
+          <div class="meta-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Focus: <strong>PWA, Firebase, UI/UX</strong></span>
+          </div>
+        </div>
+
+        <a href="https://www.supportkori.com/amrname36" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+          Buy Me a Coffee / Support
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section section-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Expertise</span>
+        <h2 class="sec-title">What I Build &amp; Specialize In</h2>
+        <p class="sec-sub">Designing lightweight, secure, and user-friendly digital solutions built specifically for real-world users.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 style="color:var(--secondary);margin-bottom:8px;">Frontend &amp; Mobile UI</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);">Clean, responsive layouts crafted mobile-first so every button and form feels effortless on any screen.</p>
+          <div class="tags-wrap">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">Modern CSS3</span>
+            <span class="tech-tag">Vanilla JS</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <h3 style="color:var(--secondary);margin-bottom:8px;">Realtime Cloud &amp; Security</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);">Fast serverless architectures with strict database rules, privacy protection, and role-based dashboards.</p>
+          <div class="tags-wrap">
+            <span class="tech-tag">Firebase Auth</span>
+            <span class="tech-tag">Realtime DB</span>
+            <span class="tech-tag">Security Rules</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 style="color:var(--secondary);margin-bottom:8px;">PWA &amp; SEO Optimization</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);">Installable web apps with offline shell caching, rapid startup speed, and search-engine friendly markup.</p>
+          <div class="tags-wrap">
+            <span class="tech-tag">Service Worker</span>
+            <span class="tech-tag">Manifest PWA</span>
+            <span class="tech-tag">Technical SEO</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Featured Work</span>
+        <h2 class="sec-title">Projects Built for Community Impact</h2>
+        <p class="sec-sub">Practical tools created to help people quickly without unnecessary complexity.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card" style="border-color:var(--primary-border);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+            <span class="sec-tag" style="margin:0;">Flagship Project</span>
+            <span class="badge-verified" style="margin:0;">Live</span>
+          </div>
+          <h3 style="font-size:1.3rem;color:var(--secondary);margin-bottom:8px;">Rokto Nir — Bangladesh Blood Network</h3>
+          <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:14px;">
+            A complete, bilingual voluntary blood donation platform covering all 8 divisions, 64 districts, and upazilas—featuring smart 3-month donor rest protection, instant blood requests, donor dashboard, and PWA app installation.
+          </p>
+          <div class="tags-wrap" style="margin-bottom:20px;">
+            <span class="tech-tag">64 Districts</span>
+            <span class="tech-tag">3-Month Auto Rest</span>
+            <span class="tech-tag">Installable PWA</span>
+            <span class="tech-tag">100% Free</span>
+          </div>
+          <a href="index.html" class="btn btn-primary btn-sm">Open Rokto Nir →</a>
+        </article>
+
+        <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="sec-tag">Mission</span>
+            <h3 style="font-size:1.25rem;color:var(--secondary);margin-bottom:8px;">Why I Build Free Tools</h3>
+            <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:16px;">
+              Many helpful services in Bangladesh are either cluttered with ads or difficult to use on mobile phones. My goal is to keep building fast, ad-free, trustworthy web apps that anyone can use effortlessly.
+            </p>
+          </div>
+          <div style="background:var(--bg-soft);border:1px solid var(--border);padding:14px;border-radius:12px;font-size:0.86rem;color:var(--text);">
+            Want to collaborate on a project or keep community platforms like <strong>Rokto Nir</strong> running smoothly? Support below!
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support / Donate Section -->
+  <section id="support" class="section section-soft">
+    <div class="container">
+      <div class="support-card" style="max-width:840px;margin:0 auto;">
+        <div style="text-align:center;max-width:600px;margin:0 auto;">
+          <span class="sec-tag">Support The Developer</span>
+          <h2 class="sec-title">Help Keep Rokto Nir Free &amp; Growing</h2>
+          <p class="sec-sub">
+            Your kind support helps cover domain, hosting, and development time to keep this blood donation platform 100% free and ad-free for everyone in Bangladesh.
+          </p>
+        </div>
+
+        <div class="tier-grid" id="tierGrid">
+          <button type="button" class="tier-btn active" data-amount="৳50" data-note="Cup of Tea">
+            <div class="tier-amount">৳50</div>
+            <div class="tier-label">Cup of Tea</div>
+          </button>
+          <button type="button" class="tier-btn" data-amount="৳150" data-note="Server Support">
+            <div class="tier-amount">৳150</div>
+            <div class="tier-label">Server Support</div>
+          </button>
+          <button type="button" class="tier-btn" data-amount="৳500" data-note="Feature Sponsor">
+            <div class="tier-amount">৳500</div>
+            <div class="tier-label">Feature Sponsor</div>
+          </button>
+          <button type="button" class="tier-btn" data-amount="Custom" data-note="Any Amount">
+            <div class="tier-amount">Custom</div>
+            <div class="tier-label">Any Amount</div>
+          </button>
+        </div>
+
+        <p id="selectedTierText" style="text-align:center;font-size:0.88rem;color:var(--text-muted);margin-bottom:18px;">
+          Selected: <strong>৳50 (Cup of Tea)</strong> — Safely processed via SupportKori (bKash / Nagad / Rocket / Cards).
+        </p>
+
+        <div class="support-actions">
+          <a href="https://www.supportkori.com/amrname36" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Donate via SupportKori →
+          </a>
+          <button type="button" id="copySupportBtn" class="btn btn-outline">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Support Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="yr"></span> Rokto Nir Bangladesh. All rights reserved.</span>
+      <span>Developed by: <a href="#about" style="color:#fff;font-weight:600;">Dev Rafi</a> • <a href="https://www.supportkori.com/amrname36" target="_blank" rel="noopener noreferrer" style="color:#fca5a5;">Donate</a></span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Support link copied to clipboard!</div>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    document.querySelectorAll(".m-link").forEach((el) => {
+      el.addEventListener("click", () => mobileMenu.classList.remove("open"));
+    });
+
+    const tierBtns = document.querySelectorAll(".tier-btn");
+    const tierText = document.getElementById("selectedTierText");
+    tierBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tierBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const amt = btn.dataset.amount;
+        const note = btn.dataset.note;
+        tierText.innerHTML = `Selected: <strong>${amt} (${note})</strong> — Safely processed via SupportKori (bKash / Nagad / Rocket / Cards).`;
+      });
+    });
+
+    document.getElementById("copySupportBtn").addEventListener("click", async () => {
+      const url = "https://www.supportkori.com/amrname36";
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const tmp = document.createElement("input");
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+      }
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    });
+  </script>
+</body>
+</html>
